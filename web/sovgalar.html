@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=700&auto=format&fit=crop" type="image/x-icon">
+    <title>Floria — Sovg'alar va Shirinliklar</title>
+    <style>
+        /* ================= SOVG'ALAR HERO ================= */
+        .section-heading {
+            margin-top: -40px;
+        }
+        .gift-hero {
+            height: 680px;
+            margin-top: 82px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background:
+                url("./img/hero.png")
+                center/cover no-repeat;
+            color: white;
+            overflow: hidden;
+        }
+        .gift-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(35, 15, 20, .75),
+                    rgba(35, 15, 20, .35),
+                    rgba(35, 15, 20, .1)
+                );
+        }
+        .gift-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .gift-hero h1 {
+            max-width: 700px;
+            font-family: Georgia, serif;
+            font-size: clamp(48px, 6vw, 78px);
+            line-height: 1.05;
+            margin: 22px 0;
+        }
+        .gift-hero h1 span {
+            color: #ff9eb5;
+            font-style: italic;
+        }
+        .gift-hero p {
+            max-width: 560px;
+            font-size: 18px;
+            color: #eee;
+            margin-bottom: 32px;
+        }
+
+        /* ================= CATEGORY ================= */
+        .gift-categories {
+            padding: 100px 0;
+            background: var(--cream);
+            padding-bottom: 40px;
+        }
+        .gift-category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        .gift-category-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 260px;
+            overflow: hidden;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: .4s ease;
+        }
+        .gift-category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 55px rgba(45, 20, 30, .14);
+        }
+        .gift-category-image {
+            overflow: hidden;
+        }
+        .gift-category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s ease;
+        }
+        .gift-category-card:hover img {
+            transform: scale(1.08);
+        }
+        .gift-category-info {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .gift-category-info > div > i {
+            font-size: 28px;
+            color: var(--pink);
+            margin-bottom: 15px;
+        }
+        .gift-category-info h3 {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .gift-category-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        .gift-category-info a {
+            width: max-content;
+            color: var(--pink);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .gift-category-info a i {
+            margin-left: 7px;
+            transition: .3s;
+        }
+        .gift-category-info a:hover i {
+            transform: translateX(5px);
+        }
+
+        /* ================= PRODUCT BUTTONS ================= */
+        .product-heart {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,.95);
+            color: #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: .3s ease;
+            z-index: 3;
+        }
+        .product-heart:hover {
+            color: var(--pink);
+            transform: scale(1.1);
+        }
+        .product-heart.liked {
+            color: var(--pink);
+            background: var(--pink-light);
+        }
+        .add-cart {
+            width: 42px;
+            height: 42px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--pink);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: .3s ease;
+        }
+        .add-cart:hover {
+            background: var(--pink-dark);
+            transform: scale(1.1) rotate(90deg);
+        }
+        .add-cart:active,
+        .product-heart:active {
+            transform: scale(.9);
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 900px) {
+            .gift-category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 600px) {
+            .gift-hero {
+                height: 620px;
+            }
+            .gift-hero h1 {
+                font-size: 48px;
+            }
+            .gift-category-card {
+                grid-template-columns: 1fr;
+            }
+            .gift-category-image {
+                height: 220px;
+            }
+        }
+    </style>
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="./main.css">
+</head>
+<body>
+    <!-- CART SUCCESS MODAL -->
+
+<div class="cart-success-modal" id="cartSuccessModal">
+
+    <div class="cart-success-content">
+
+        <button class="cart-success-close" id="closeCartSuccess">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="success-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <p class="success-label">FLORIA</p>
+
+        <h3 id="successTitle">Savatga qo‘shildi</h3>
+
+        <div class="success-product">
+
+            <img id="successProductImage" src="" alt="">
+
+            <div>
+                <strong id="successProductName"></strong>
+                <span id="successProductPrice"></span>
+            </div>
+
+        </div>
+
+        <button class="success-cart-btn" id="successCartBtn">
+            <i class="fa-solid fa-bag-shopping"></i>
+            Savatni ko‘rish
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PREMIUM MESSAGE MODAL -->
+
+<div class="message-modal" id="messageModal">
+
+    <div class="message-modal-content">
+
+        <button class="message-modal-close" id="messageModalClose">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="message-modal-icon" id="messageModalIcon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <span class="message-modal-label">
+            FLORIA
+        </span>
+
+        <h3 id="messageModalTitle">
+            Buyurtma berildi
+        </h3>
+
+        <p id="messageModalText">
+            Buyurtmangiz muvaffaqiyatli qabul qilindi.
+        </p>
+
+        <button class="message-modal-btn" id="messageModalBtn">
+            Tushunarli
+        </button>
+
+    </div>
+
+</div>
+<!-- ================= HEADER ================= -->
+<header class="header">
+    <div class="container nav">
+        <a href="#" class="logo">
+            <span>FLORIA</span>
+
+            <svg class="logo-flower" viewBox="0 0 80 60">
+                <path d="M40 58 C40 45 40 30 40 15"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"/>
+
+                <path d="M40 18
+                        C33 13 29 8 33 4
+                        C36 1 40 5 40 10
+                        C40 5 44 1 47 4
+                        C51 8 47 13 40 18Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"/>
+
+                <path d="M39 25
+                        C32 17 23 18 21 23
+                        C20 29 29 31 39 27"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"/>
+
+                <path d="M41 25
+                        C48 17 57 18 59 23
+                        C60 29 51 31 41 27"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"/>
+
+                <path d="M39 38
+                        C31 32 25 34 25 39
+                        C28 43 34 42 39 40"
+                    fill="currentColor"/>
+
+                <path d="M41 38
+                        C49 32 55 34 55 39
+                        C52 43 46 42 41 40"
+                    fill="currentColor"/>
+            </svg>
+        </a>
+        <nav class="nav-links">
+            <a href="./index.html">Bosh sahifa</a>
+            <a href="#gallery">Kolleksiya</a>
+            <a href="#services">Xizmatlar</a>
+            <a href="#products">Gullar</a>
+            <a href="#reviews">Izohlar</a>
+            <a href="#contact">Aloqa</a>
+            <a href="./sovgalar.html">Sovg'alar</a>
+        </nav>
+        <div class="nav-actions">
+            <button id="searchBtn" class="icon-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <button id="wishlistBtn" class="icon-btn counter-btn">
+                <i class="fa-regular fa-heart"></i>
+                <span id="wishlistCount">0</span>
+            </button>
+            <button id="cartBtn" class="icon-btn counter-btn">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="cartCount">0</span>
+            </button>
+            <button id="menuBtn" class="menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="./index.html">Bosh sahifa</a>
+        <a href="#gallery">Kolleksiya</a>
+        <a href="#services">Xizmatlar</a>
+        <a href="#products">Gullar</a>
+        <a href="#reviews">Izohlar</a>
+        <a href="#contact">Aloqa</a>
+        <a href="./sovgalar.html">Sovg'alar</a>
+    </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="gift-hero">
+    <div class="gift-hero-overlay"></div>
+    <div class="container gift-hero-content">
+        <span class="hero-label">
+            FLORIA SOVG'ALAR OLAMI
+        </span>
+        <h1>
+            Yaqinlaringizga
+            <span>quvonch</span>
+            ulashing
+        </h1>
+        <p>
+            Chiroyli sovg'alar, mazali shirinliklar va
+            mehr bilan tanlangan maxsus to'plamlar.
+        </p>
+        <div class="hero-buttons">
+            <a href="#products" class="btn">
+                Sovg'alarni ko'rish
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#shirinliklar" class="btn btn-light">
+                Shirinliklar
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CATEGORY CARDS ================= -->
+<section class="gift-categories">
+    <div class="container">
+        <div class="section-heading">
+            <span>NIMANI IZLAYAPSIZ?</span>
+            <h2>
+                Sovg'angizni tanlang
+            </h2>
+            <p>
+                Har bir inson uchun o'ziga xos va unutilmas sovg'alar.
+            </p>
+        </div>
+        <div class="gift-category-grid">
+            <!-- Sovg'alar -->
+            <div class="gift-category-card">
+                <div class="gift-category-image">
+                    <img
+                        src="./img/sovgalar.png"
+                        alt="Sovg'a qutilari">
+                </div>
+                <div class="gift-category-info">
+                    <div>
+                        <i class="fa-solid fa-gift"></i>
+                        <h3>Sovg'alar</h3>
+                        <p>
+                            Yaqinlaringiz uchun chiroyli
+                            va maxsus sovg'alar.
+                        </p>
+                    </div>
+                    <a href="#products">
+                        Ko'rish
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Shirinliklar -->
+            <div class="gift-category-card" id="shirinliklar">
+                <div class="gift-category-image">
+                    <img
+                        src="./img/shirinliklar.png"
+                        alt="Shirinliklar">
+                </div>
+                <div class="gift-category-info">
+                    <div>
+                        <i class="fa-solid fa-cake-candles"></i>
+                        <h3>Shirinliklar</h3>
+                        <p>
+                            Mazali shirinliklar bilan
+                            kayfiyatni yanada ko'taring.
+                        </p>
+                    </div>
+                    <a href="#products">
+                        Ko'rish
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="products" id="products">
+    <div class="container">
+        <div class="section-heading">
+            <span>FLORIA TANLOVI</span>
+            <h2>
+                Mashhur sovg'alar
+            </h2>
+            <p>
+                Eng ko'p tanlanayotgan sovg'alar va shirinliklar.
+            </p>
+        </div>
+
+        <!-- FILTER -->
+        <div class="filters">
+            <button
+                class="filter active"
+                data-filter="all">
+                Barchasi
+            </button>
+            <button
+                class="filter"
+                data-filter="sovga">
+                Sovg'alar
+            </button>
+            <button
+                class="filter"
+                data-filter="shirinlik">
+                Shirinliklar
+            </button>
+            <button
+                class="filter"
+                data-filter="premium">
+                Premium
+            </button>
+        </div>
+
+        <!-- PRODUCTS -->
+        <div class="products-grid">
+            <!-- 1 -->
+            <div
+                class="product-card"
+                data-name="Mehrli Ayiqcha"
+                data-price="39000"
+                data-image="https://www.prom.uz/_ipx/f_webp/https://devel.prom.uz/upload/product_gallery/25/26/252664346d0f34382dbc9c58501441ad.jpeg"
+                data-category="sovga">
+                <div class="product-image">
+                    <img
+                        src="https://www.prom.uz/_ipx/f_webp/https://devel.prom.uz/upload/product_gallery/25/26/252664346d0f34382dbc9c58501441ad.jpeg"
+                        alt="Mehrli ayiqcha"
+                    >
+                    <span class="product-tag">
+                        Mashhur
+                    </span>
+                    <button
+                        class="product-heart"
+                        aria-label="Tanlanganlarga qo'shish"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        SOVG'A
+                    </span>
+                    <h3>
+                        Mehrli Ayiqcha
+                    </h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(24)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            39 000 so'm
+                        </strong>
+                        <button
+                            class="add-cart"
+                            aria-label="Savatga qo'shish"
+                        >
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- 2 -->
+             <div
+                class="product-card"
+                data-name="Shokoladli Qulupnay"
+                data-price="550000"
+                data-image="https://tgfiles.oxapp.io/cache/original/image/a8/98/35/a898353e3decca10e53782eeb5cc172435d9612c532f485742f864d6b08126e5.PNG"
+                data-category="shirinlik"
+            >
+                <div class="product-image">
+                    <img
+                        src="https://tgfiles.oxapp.io/cache/800x_/image/5b/d2/3b/5bd23b5507a38c763b13c88ff7d3b6d5fbc198aa334ac5ccbd91acac6b38e5f1.PNG"
+                        alt="Shokoladli Qulupnay"
+                    >
+                    <button class="product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        SHIRINLIK
+                    </span>
+                    <h3>
+                        Shokoladli Qulupnay
+                    </h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(19)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            550 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- 3 -->
+            <div
+                class="product-card"
+                data-name="Premium Sovg'a"
+                data-price="1599000"
+                data-image="https://tgfiles.oxapp.io/cache/original/image/40/c6/3c/40c63c0e77e240e9477f9300f605ea9afcd36f3e1ab203fbfcddc4737a06fb75.jpg"
+                data-category="premium"
+            >
+                <div class="product-image">
+                    <img
+                        src="https://tgfiles.oxapp.io/cache/original/image/40/c6/3c/40c63c0e77e240e9477f9300f605ea9afcd36f3e1ab203fbfcddc4737a06fb75.jpg"
+                        alt="Premium Qo'l Soati"
+                    >
+                    <span class="product-tag premium">
+                        PREMIUM
+                    </span>
+                    <button class="product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        SOVG'A
+                    </span>
+                    <h3>
+                        Premium Sovg'a
+                    </h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(48)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            1 599 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- 4 -->
+            <div
+                class="product-card"
+                data-name="Berry Luxe Box"
+                data-price="1259000"
+                data-image="https://tgfiles.oxapp.io/cache/original/image/7d/46/f6/7d46f6d39c83be66300dc38376700cea1c8180eec1cfa5ca838a28d0a2b1c9c7.jpg"
+                data-category="shirinlik"
+            >
+                <div class="product-image">
+                    <img
+                        src="https://tgfiles.oxapp.io/cache/800x_/image/35/33/3e/35333e68b8c1c962433e803969b44477ee5e4afdcace19d9a9786e050bbaf1a1.jpg"
+                        alt="Shokolad to'plami"
+                    >
+                    <span class="product-tag premium">
+                        PREMIUM
+                    </span>
+                    <button
+                        class="product-heart"
+                        aria-label="Tanlanganlarga qo'shish"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        SHIRINLIK
+                    </span>
+                    <h3>
+                        Berry Bliss Ice Collection
+                    </h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(31)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            1 259 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- 5 -->
+            <div
+                class="product-card"
+                data-name="Premium To'plam"
+                data-price="2900000"
+                data-image="https://tgfiles.oxapp.io/cache/800x_/image/55/8f/68/558f68d2074586c1cfc39163ea0664cec147aef599c2cffaf43fbe817f62d24d.jpg"
+                data-category="premium">
+                <div class="product-image">
+                    <img
+                        src="https://tgfiles.oxapp.io/cache/800x_/image/55/8f/68/558f68d2074586c1cfc39163ea0664cec147aef599c2cffaf43fbe817f62d24d.jpg"
+                        alt="Premium To'plam">
+                    <span class="product-tag premium">
+                        PREMIUM
+                    </span>
+                    <button class="product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        SOVG'A
+                    </span>
+                    <h3>
+                        Premium Sovg'a
+                    </h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(52)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            2 900 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- 6 -->
+            <div
+                class="product-card"
+                data-name="Shirinlik"
+                data-price="750000"
+                data-image="https://tgfiles.oxapp.io/cache/original/image/6d/26/6e/6d266ed7be3c0e6a439616c03b4b7249c61984560b115e389701b7bf0b5b6503.png"
+                data-category="shirinlik">
+                <div class="product-image">
+                    <img
+                        src="https://tgfiles.oxapp.io/cache/original/image/15/8a/01/158a0166422cdc77b8184e463553ab292db10bd42cd54b0959662087d6787a0a.png"
+                        alt="Shirin tort">
+                    <button class="product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        SHIRINLIK
+                    </span>
+                    <h3>
+                        Shirinlik
+                    </h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(27)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            750 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+    <div class="container contact-box">
+        <div class="contact-info">
+            <span>CONTACT</span>
+            <h2>Sovg'angizni tanlang</h2>
+            <p>
+                Qaysi sovg'ani tanlashni bilmayapsizmi? Biz bilan bog'laning.
+            </p>
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <small>Manzil</small>
+                    <p>Sirdaryo Viloyati</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <small>Telefon</small>
+                    <p>+998 90 123 45 67</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <small>Email</small>
+                    <p>info@floria.uz</p>
+                </div>
+            </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+            <input type="text"
+                   placeholder="Ismingiz"
+                   required>
+            <input type="tel"
+                   placeholder="Telefon raqamingiz"
+                   required>
+            <textarea
+                placeholder="Xabaringiz..."
+                rows="5"></textarea>
+            <button class="btn" type="submit">
+                Xabar yuborish
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <div class="container footer">
+        <div>
+            <a href="#" class="logo">
+                <span>FLORIA</span>
+
+                <svg class="logo-flower" viewBox="0 0 80 60">
+                    <path d="M40 58 C40 45 40 30 40 15"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"/>
+
+                    <path d="M40 18
+                            C33 13 29 8 33 4
+                            C36 1 40 5 40 10
+                            C40 5 44 1 47 4
+                            C51 8 47 13 40 18Z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"/>
+
+                    <path d="M39 25
+                            C32 17 23 18 21 23
+                            C20 29 29 31 39 27"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"/>
+
+                    <path d="M41 25
+                            C48 17 57 18 59 23
+                            C60 29 51 31 41 27"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"/>
+
+                    <path d="M39 38
+                            C31 32 25 34 25 39
+                            C28 43 34 42 39 40"
+                        fill="currentColor"/>
+
+                    <path d="M41 38
+                            C49 32 55 34 55 39
+                            C52 43 46 42 41 40"
+                        fill="currentColor"/>
+                </svg>
+            </a>
+            <p>
+                Har bir gulda — bir hikoya.
+            </p>
+        </div>
+        <div class="socials">
+            <a href="#">
+                <i class="fa-brands fa-telegram"></i>
+            </a>
+            <a href="#">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+        </div>
+        <p>
+            © 2026 Floria. Barcha huquqlar himoyalangan.
+        </p>
+    </div>
+</footer>
+
+<!-- ================= CART MODAL ================= -->
+<div class="modal" id="cartModal">
+    <div class="modal-content">
+        <button
+            class="modal-close"
+            id="closeCart"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h2>
+            <i class="fa-solid fa-bag-shopping"></i>
+            Savat
+        </h2>
+        <div id="cartItems"></div>
+        <div class="cart-total">
+            <span>Jami:</span>
+            <strong id="cartTotal">
+                0 so'm
+            </strong>
+        </div>
+<button class="btn checkout-btn"
+id="checkoutBtn">
+    <i class="fa-solid fa-bag-shopping"></i>
+    Buyurtma berish
+</button>
+    </div>
+</div>
+
+<!-- ================= WISHLIST MODAL ================= -->
+<div class="modal" id="wishlistModal">
+    <div class="modal-content">
+        <button
+            class="modal-close"
+            id="closeWishlist"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h2>
+            <i class="fa-regular fa-heart"></i>
+            Tanlanganlar
+        </h2>
+        <div id="wishlistItems"></div>
+    </div>
+</div>
+
+<!-- ================= PRODUCT MODAL ================= -->
+<div class="modal" id="productModal">
+    <div class="modal-content">
+        <button
+            class="modal-close"
+            id="closeProduct"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="product-modal">
+            <img
+                id="modalImage"
+                src=""
+                alt=""
+            >
+            <div class="modal-product-info">
+                <span id="modalCategory">
+                    SOVG'A
+                </span>
+                <h2 id="modalName">
+                    Mahsulot
+                </h2>
+                <strong id="modalPrice">
+                    0 so'm
+                </strong>
+                <button
+                    class="btn"
+                    id="modalAddCart"
+                >
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    Savatga qo'shish
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= SEARCH ================= -->
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+        <button
+            class="close-btn"
+            id="closeSearch"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h2>
+            Sovg'a qidirish
+        </h2>
+        <div class="search-input">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Masalan: shokolad..."
+            >
+        </div>
+    </div>
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script src="./script.js"></script>
+</body>
+</html>

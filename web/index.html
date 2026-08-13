@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Floria — Premium Flowers</title>
+
+    <link rel="stylesheet" href="./main.css">
+
+    <link rel="shortcut icon" href="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=700&auto=format&fit=crop" type="image/x-icon">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= PREMIUM INTRO ================= -->
+
+<div class="floria-intro" id="floriaIntro">
+
+    <div class="intro-petals">
+        <span>✿</span>
+        <span>❀</span>
+        <span>✿</span>
+        <span>❁</span>
+        <span>❀</span>
+        <span>✿</span>
+    </div>
+
+    <div class="intro-content">
+
+        <div class="intro-logo">
+            <span>FLORIA</span>
+
+            <!-- O'zingdagi gul SVG -->
+            <i class="intro-flower">✿</i>
+        </div>
+
+        <div class="intro-line"></div>
+
+        <p>Go‘zallik Gullardan boshlanadi</p>
+
+    </div>
+
+</div>
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <div class="container nav">
+
+        <a href="#" class="logo">
+    <span>FLORIA</span>
+
+    <svg class="logo-flower" viewBox="0 0 80 60">
+        <path d="M40 58 C40 45 40 30 40 15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"/>
+
+        <path d="M40 18
+                 C33 13 29 8 33 4
+                 C36 1 40 5 40 10
+                 C40 5 44 1 47 4
+                 C51 8 47 13 40 18Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"/>
+
+        <path d="M39 25
+                 C32 17 23 18 21 23
+                 C20 29 29 31 39 27"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"/>
+
+        <path d="M41 25
+                 C48 17 57 18 59 23
+                 C60 29 51 31 41 27"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"/>
+
+        <path d="M39 38
+                 C31 32 25 34 25 39
+                 C28 43 34 42 39 40"
+              fill="currentColor"/>
+
+        <path d="M41 38
+                 C49 32 55 34 55 39
+                 C52 43 46 42 41 40"
+              fill="currentColor"/>
+    </svg>
+</a>
+
+        <nav class="nav-links">
+            <a href="./index.html">Bosh sahifa</a>
+            <a href="#gallery">Kolleksiya</a>
+            <a href="#services">Xizmatlar</a>
+            <a href="#products">Gullar</a>
+            <a href="#reviews">Izohlar</a>
+            <a href="#contact">Aloqa</a>
+            <a href="./sovgalar.html">Sovg'alar</a>
+        </nav>
+
+        <div class="nav-actions">
+
+            <button id="searchBtn" class="icon-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <button id="wishlistBtn" class="icon-btn counter-btn">
+                <i class="fa-regular fa-heart"></i>
+                <span id="wishlistCount">0</span>
+            </button>
+
+            <button id="cartBtn" class="icon-btn counter-btn">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="cartCount">0</span>
+            </button>
+
+            <button id="menuBtn" class="menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- MOBILE MENU -->
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="./index.html">Bosh sahifa</a>
+        <a href="#gallery">Kolleksiya</a>
+        <a href="#services">Xizmatlar</a>
+        <a href="#products">Gullar</a>
+        <a href="#reviews">Izohlar</a>
+        <a href="#contact">Aloqa</a>
+        <a href="./sovgalar.html">Sovg'alar</a>
+    </div>
+
+</header>
+
+
+<!-- ================= SEARCH ================= -->
+
+<div class="search-overlay" id="searchOverlay">
+
+    <div class="search-box">
+
+        <button id="closeSearch" class="close-btn">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2>Gul qidiring 🌸</h2>
+
+        <div class="search-input">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Masalan: Atirgul..."
+            >
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= CART SUCCESS MODAL ================= -->
+
+<div class="cart-success-modal" id="cartSuccessModal">
+
+    <div class="cart-success-content">
+
+        <button class="cart-success-close" id="closeCartSuccess">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="success-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <p class="success-label">FLORIA</p>
+
+        <h3>Savatga qo‘shildi</h3>
+
+        <div class="success-product">
+
+            <img id="successProductImage" src="" alt="">
+
+            <div>
+                <strong id="successProductName"></strong>
+                <span id="successProductPrice"></span>
+            </div>
+
+        </div>
+
+        <button class="success-cart-btn" id="successCartBtn">
+            <i class="fa-solid fa-bag-shopping"></i>
+            Savatni ko‘rish
+        </button>
+
+    </div>
+
+</div>
+
+<!-- PREMIUM MESSAGE MODAL -->
+
+<div class="message-modal" id="messageModal">
+
+    <div class="message-modal-content">
+
+        <button class="message-modal-close" id="messageModalClose">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="message-modal-icon" id="messageModalIcon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <span class="message-modal-label">
+            FLORIA
+        </span>
+
+        <h3 id="messageModalTitle">
+            Buyurtma berildi
+        </h3>
+
+        <p id="messageModalText">
+            Buyurtmangiz muvaffaqiyatli qabul qilindi.
+        </p>
+
+        <button class="message-modal-btn" id="messageModalBtn">
+            Tushunarli
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            ✦ PREMIUM FLOWERS ✦
+        </span>
+
+        <h1>
+            Go'zallikni
+            <span>gullar orqali</span>
+            ulashing
+        </h1>
+
+        <p>
+            Sevimli insonlaringiz uchun yangi uzilgan,
+            nafis va eksklyuziv guldastalar.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#products" class="btn">
+                Gullarni ko'rish
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#contact" class="btn btn-light">
+                Buyurtma berish
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="scroll-down">
+        <span>SCROLL</span>
+        <i class="fa-solid fa-arrow-down"></i>
+    </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section class="stats">
+
+    <div class="container stats-grid">
+
+        <div class="stat">
+            <i class="fa-solid fa-users"></i>
+            <h3>5,000+</h3>
+            <p>Mamnun mijozlar</p>
+        </div>
+
+        <div class="stat">
+            <i class="fa-solid fa-spa"></i>
+            <h3>150+</h3>
+            <p>Gullar turlari</p>
+        </div>
+
+        <div class="stat">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h3>30 min</h3>
+            <p>Tezkor yetkazish</p>
+        </div>
+
+        <div class="stat">
+            <i class="fa-solid fa-star"></i>
+            <h3>5/5</h3>
+            <p>Mijozlar bahosi</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= GALLERY ================= -->
+
+<section class="gallery-section" id="gallery">
+
+    <div class="section-heading">
+
+        <span>OUR COLLECTION</span>
+
+        <h2>Eksklyuziv kolleksiya</h2>
+
+        <p>
+            Har bir guldasta — o'ziga xos hikoya.
+        </p>
+
+    </div>
+
+    <div class="marquee">
+
+        <div class="marquee-track">
+
+            <div class="gallery-card">
+                <img src="https://tgfiles.oxapp.io/cache/800x_/image/fc/93/a5/fc93a522b1dc6e65e908bb67d6e3011f741dbbcb38a2ade50c6cab101c75b66d.jpg">
+                <div>
+                    <h3>Guldastada Yengillik ❤️</h3>
+                    <p>1 300 000 so'm</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://tgfiles.oxapp.io/cache/800x_/image/1d/27/0f/1d270f4ea17b422de794c3d9ba892bb59fd7ebc35c5e42315574e27b5d32f7be.jpg">
+                <div>
+                    <h3>Oq Nafis Guldasta 🌿</h3>
+                    <p>615 000 so'm</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://tgfiles.oxapp.io/cache/original/image/70/c3/f5/70c3f57178d406934089db9c5f135675342242b6464be261869def3e8603e90d.jpg">
+                <div>
+                    <h3>Yumshoq Kayfiyat 🌸</h3>
+                    <p>600 000 so'm</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://tgfiles.oxapp.io/cache/800x_/image/45/93/5f/45935f8da763db518c69ca41550018a606ce75922830bff359d17fe3ddeadd32.jpg">
+                <div>
+                    <h3>Yengil Hashamat 🌿</h3>
+                    <p>590 000 so'm</p>
+                </div>
+            </div>
+            
+            <div class="gallery-card">
+                <img src="https://tgfiles.oxapp.io/cache/800x_/image/dd/2c/f9/dd2cf9466b89ec77f4d8a1c535095431aa793947e3df8c8b64f1cf120eab49f9.jpg">
+                <div>
+                    <h3>Mukammal Urg'u ✨</h3>
+                    <p>1 220 000 so'm</p>
+                </div>
+            </div>
+
+            <!-- DUPLICATE FOR MARQUEE -->
+            <div class="gallery-card">
+                <img src="https://tgfiles.oxapp.io/cache/800x_/image/3b/cb/6f/3bcb6f95f10f65c344d52706426f28d2828588c11878a85ea42cd818408f148f.jpg">
+                <div>
+                    <h3>Eksklyuziv Chiroy 💚</h3>
+                    <p>1 280 000 so'm</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://tgfiles.oxapp.io/cache/800x_/image/21/06/44/210644021c2a878fe1a054fe18f3e2fc20657fb5fe02960a2d6c217ac45f73a5.jpg">
+                <div>
+                    <h3>Bahoriy Guldasta 🤍</h3>
+                    <p>629 000 so'm</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://tgfiles.oxapp.io/cache/800x_/image/59/92/33/599233b538359f9afbe1647243f425df0b8a0fd45e43e7e370b1f9e0c268d95f.jpg">
+                <div>
+                    <h3>Bahor Nafasi 💫</h3>
+                    <p>550 000 so'm</p>
+                </div>
+            </div>
+
+            <div class="gallery-card">
+                <img src="https://tgfiles.oxapp.io/cache/800x_/image/00/8c/13/008c13e71188f05e9a2e2bc6dc1683b32969131715a7e890f35756fb0de265de.jpg">
+                <div>
+                    <h3>Mehr Lahzasi 💫</h3>
+                    <p>780 000 so'm</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SERVICES ================= -->
+
+<section class="services" id="services">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>WHY FLORIA?</span>
+            <h2>Nega aynan biz?</h2>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+
+                <h3>Tezkor yetkazish</h3>
+
+                <p>
+                    Toshkent bo'ylab 30 daqiqadan boshlab
+                    tezkor yetkazib berish.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+
+                <h3>Yangi gullar</h3>
+
+                <p>
+                    Har kuni yangi va sifatli gullar
+                    maxsus tanlab olinadi.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-gift"></i>
+                </div>
+
+                <h3>Premium qadoqlash</h3>
+
+                <p>
+                    Har bir guldasta siz uchun maxsus
+                    va chiroyli qadoqlanadi.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <h3>24/7 yordam</h3>
+
+                <p>
+                    Gul tanlash va buyurtma berishda
+                    doimo yordam beramiz.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PRODUCTS ================= -->
+
+<section class="products" id="products">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>SHOP FLOWERS</span>
+            <h2>Eng mashhur gullar</h2>
+            <p>Sevimli guldastangizni tanlang.</p>
+        </div>
+
+
+        <!-- FILTER -->
+
+        <div class="filters">
+
+            <button class="filter active" data-filter="all">
+                Barchasi
+            </button>
+
+            <button class="filter" data-filter="rose">
+                Atirgullar
+            </button>
+
+            <button class="filter" data-filter="tulip">
+                Lolalar
+            </button>
+
+            <button class="filter" data-filter="premium">
+                Premium
+            </button>
+
+            <button class="filter" data-filter="mix">
+                Aralash
+            </button>
+
+        </div>
+
+
+        <div class="products-grid" id="productsGrid">
+
+            <!-- PRODUCT 1 -->
+
+            <article class="product-card"
+                     data-category="rose"
+                     data-name="Qizil Atirgullar"
+                     data-price="1200000"
+                     data-image="https://tgfiles.oxapp.io/cache/800x_/image/fc/93/a5/fc93a522b1dc6e65e908bb67d6e3011f741dbbcb38a2ade50c6cab101c75b66d.jpg">
+
+                <div class="product-image">
+
+                    <img src="https://tgfiles.oxapp.io/cache/800x_/image/fc/93/a5/fc93a522b1dc6e65e908bb67d6e3011f741dbbcb38a2ade50c6cab101c75b66d.jpg">
+
+                    <span class="product-tag">
+                        TOP
+                    </span>
+
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="category">
+                        ATIRGUL
+                    </span>
+
+                    <h3>Qizil Atirgullar</h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(48)</span>
+                    </div>
+
+                    <div class="product-bottom">
+
+                        <strong>
+                            1 200 000 so'm
+                        </strong>
+
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCT 2 -->
+
+            <article class="product-card"
+                     data-category="premium"
+                     data-name="Pion premium"
+                     data-price="420000"
+                     data-image="./img/pion.png">
+
+                <div class="product-image">
+
+                    <img src="./img/pion.png">
+
+                    <span class="product-tag new">
+                        YANGI
+                    </span>
+
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="category">
+                        PREMIUM
+                    </span>
+
+                    <h3>Pion Premium</h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(35)</span>
+                    </div>
+
+                    <div class="product-bottom">
+
+                        <strong>
+                            420 000 so'm
+                        </strong>
+
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCT 3 -->
+
+            <article class="product-card"
+                     data-category="tulip"
+                     data-name="Premium Lolalar Buketi"
+                     data-price="2250000"
+                     data-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW-JbhDsvqeQctd15DvMsprbtzSv9TCHASMBGLgAMG9YgkLHAbvUmMFqM&s=10">
+
+                <div class="product-image">
+
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW-JbhDsvqeQctd15DvMsprbtzSv9TCHASMBGLgAMG9YgkLHAbvUmMFqM&s=10">
+
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="category">
+                        LOLA
+                    </span>
+
+                    <h3>Premium Lolalar</h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(29)</span>
+                    </div>
+
+                    <div class="product-bottom">
+
+                        <strong>
+                            2 250 000 so'm
+                        </strong>
+
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCT 4 -->
+
+            <article class="product-card"
+                     data-category="tulip"
+                     data-name="Bahoriy Oq Lolalar"
+                     data-price="1799000"
+                     data-image="./img/oq-lola.png">
+
+                <div class="product-image">
+
+                    <img src="./img/oq-lola.png">
+
+                    <span class="product-tag">
+                        PREMIUM
+                    </span>
+
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="category">
+                        LOLA
+                    </span>
+
+                    <h3>Oq Lolalar</h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(61)</span>
+                    </div>
+
+                    <div class="product-bottom">
+
+                        <strong>
+                            1 799 000 so'm
+                        </strong>
+
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCT 5 -->
+
+            <article class="product-card"
+                     data-category="rose"
+                     data-name="Pushti Atirgullar"
+                     data-price="890000"
+                     data-image="https://tgfiles.oxapp.io/cache/800x_/image/75/40/38/75403877f682c49bb2c668291f40a6f2ecd8c6c6d21e7bd9b69cd5c5b79b75ac.jpg">
+
+                <div class="product-image">
+
+                    <img src="https://tgfiles.oxapp.io/cache/800x_/image/75/40/38/75403877f682c49bb2c668291f40a6f2ecd8c6c6d21e7bd9b69cd5c5b79b75ac.jpg">
+
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <span class="category">
+                        ATIRGUL
+                    </span>
+
+                    <h3>Pushti Atirgullar</h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(42)</span>
+                    </div>
+
+                    <div class="product-bottom">
+
+                        <strong>
+                            890 000 so'm
+                        </strong>
+
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PRODUCT 6 -->
+            <article class="product-card"
+                     data-category="mix"
+                     data-name="Aralash Gullar"
+                     data-price="650000"
+                     data-image="https://tgfiles.oxapp.io/cache/800x_/image/21/06/44/210644021c2a878fe1a054fe18f3e2fc20657fb5fe02960a2d6c217ac45f73a5.jpg">
+                <div class="product-image">
+                    <img src="https://tgfiles.oxapp.io/cache/800x_/image/21/06/44/210644021c2a878fe1a054fe18f3e2fc20657fb5fe02960a2d6c217ac45f73a5.jpg">
+                    <span class="product-tag premium">
+                        MIX
+                    </span>
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        MIX
+                    </span>
+                    <h3>Aralash Gullar</h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(78)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            650 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 7-15 -->
+            <article class="product-card extra-product"
+                     data-category="rose"
+                     data-name="Oq Atirgul buketi"
+                     data-price="800000"
+                     data-image="https://tgfiles.oxapp.io/cache/800x_/image/ee/cc/9d/eecc9d3d926ee373e5b7cbffe40ce5f841430ddc209fdbfa6e7415cc4559d0cc.jpg">
+                <div class="product-image">
+                    <img src="https://tgfiles.oxapp.io/cache/800x_/image/ee/cc/9d/eecc9d3d926ee373e5b7cbffe40ce5f841430ddc209fdbfa6e7415cc4559d0cc.jpg">
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        Rose
+                    </span>
+                    <h3>Oq Atirgul buketi</h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(28)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            800 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card extra-product"
+                     data-category="mix"
+                     data-name="Aralash Pushti Gullar"
+                     data-price="650000"
+                     data-image="https://tgfiles.oxapp.io/cache/800x_/image/da/3c/3b/da3c3b37c13d3742f59b2b208efafefdb49d64094a3c7f1f4e33fea58695e5e6.jpg">
+                <div class="product-image">
+                    <img src="https://tgfiles.oxapp.io/cache/800x_/image/da/3c/3b/da3c3b37c13d3742f59b2b208efafefdb49d64094a3c7f1f4e33fea58695e5e6.jpg">
+                    <span class="product-tag premium">
+                        MIX
+                    </span>
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        MIX
+                    </span>
+                    <h3>Aralash Pushti Gullar</h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(78)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            650 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card extra-product"
+                     data-category="tulip"
+                     data-name="Lola - Mini buket"
+                     data-price="289000"
+                     data-image="./img/mini-lola.png">
+                <div class="product-image">
+                    <img src="./img/mini-lola.png">
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        Mini
+                    </span>
+                    <h3>Lola - Mini buket</h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(100)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            289 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card extra-product"
+                     data-category="premium"
+                     data-name="Premium Gul buketi"
+                     data-price="2250000"
+                     data-image="./img/premium-pushti.png">
+                <div class="product-image">
+                    <img src="./img/premium-pushti.png">
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        PREMIUM
+                    </span>
+                    <h3>Premium Gul buketi</h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(19)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            2 250 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card extra-product"
+                     data-category="tulip"
+                     data-name="Qizil Lola buketi"
+                     data-price="579000"
+                     data-image="./img/qizil-lola.png">
+                <div class="product-image">
+                    <img src="./img/qizil-lola.png">
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        Lola
+                    </span>
+                    <h3>Qizil Lola buketi</h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(78)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            579 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card extra-product"
+                     data-category="mix"
+                     data-name="Aralash Oq Gullar"
+                     data-price="1350000"
+                     data-image="https://tgfiles.oxapp.io/cache/800x_/image/3b/cb/6f/3bcb6f95f10f65c344d52706426f28d2828588c11878a85ea42cd818408f148f.jpg">
+                <div class="product-image">
+                    <img src="https://tgfiles.oxapp.io/cache/800x_/image/3b/cb/6f/3bcb6f95f10f65c344d52706426f28d2828588c11878a85ea42cd818408f148f.jpg">
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        MIX
+                    </span>
+                    <h3>Aralash Oq Gullar</h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(78)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            1 350 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card extra-product"
+                     data-category="mix"
+                     data-name="Aralash Gullar"
+                     data-price="1750000"
+                     data-image="https://tgfiles.oxapp.io/cache/800x_/image/9d/c9/24/9dc9247ab0e669bd968acc06ad0f558775651238b95b4d6eddc07e0164a4a0f1.jpg">
+                <div class="product-image">
+                    <img src="https://tgfiles.oxapp.io/cache/800x_/image/9d/c9/24/9dc9247ab0e669bd968acc06ad0f558775651238b95b4d6eddc07e0164a4a0f1.jpg">
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        MIX
+                    </span>
+                    <h3>Aralash Gullar</h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(22)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            1 750 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card extra-product"
+                     data-category="premium"
+                     data-name="Premium Gul buketi"
+                     data-price="1850000"
+                     data-image="https://www.ruedefleur.com.tr/idea/oi/35/myassets/products/394/cardak-gul-buketi_min.png?revision=1782468870">
+                <div class="product-image">
+                    <img src="./img/pre-2.png">
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        PREMIUM
+                    </span>
+                    <h3>Mis Premium</h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(58)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            1850 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+            <article class="product-card extra-product"
+                     data-category="rose"
+                     data-name="Yangi Atirgul buketi"
+                     data-price="600000"
+                     data-image="https://tgfiles.oxapp.io/cache/800x_/image/70/c3/f5/70c3f57178d406934089db9c5f135675342242b6464be261869def3e8603e90d.jpg">
+                <div class="product-image">
+                    <img src="https://tgfiles.oxapp.io/cache/800x_/image/70/c3/f5/70c3f57178d406934089db9c5f135675342242b6464be261869def3e8603e90d.jpg">
+                    <button class="heart product-heart">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <span class="category">
+                        Rose
+                    </span>
+                    <h3>Yangi Atirgul buketi</h3>
+                    <div class="rating">
+                        ★★★★★
+                        <span>(95)</span>
+                    </div>
+                    <div class="product-bottom">
+                        <strong>
+                            600 000 so'm
+                        </strong>
+                        <button class="add-cart">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="show-more-wrapper">
+    <button class="show-more-btn" id="showMoreProducts">
+        <span>Barchasini ko‘rish</span>
+        <i class="fa-solid fa-arrow-down"></i>
+    </button>
+</div>
+    </div>
+
+</section>
+
+
+<!-- ================= REVIEWS ================= -->
+
+<section class="reviews" id="reviews">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>TESTIMONIALS</span>
+            <h2>Mijozlarimiz fikri</h2>
+        </div>
+
+        <div class="reviews-grid">
+
+            <div class="review-card">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    “Guldasta juda chiroyli tayyorlangan.
+                    Yetkazib berish ham juda tez bo'ldi.
+                    Albatta yana buyurtma beraman.”
+                </p>
+
+                <div class="review-user">
+                    <div class="avatar">M</div>
+
+                    <div>
+                        <h4>Malika</h4>
+                        <span>Doimiy mijoz</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="review-card">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    “Ayolimga sovg'a uchun olgandim.
+                    Qadoqlanishi juda premium ko'rinishda.
+                    Juda mamnun bo'ldim.”
+                </p>
+
+                <div class="review-user">
+                    <div class="avatar">J</div>
+
+                    <div>
+                        <h4>Jasur</h4>
+                        <span>Toshkent</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="review-card">
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    “Saytdan buyurtma berish juda oson.
+                    Gullar rasmdagidan ham chiroyli chiqdi. Menga juda yoqdi.”
+                </p>
+
+                <div class="review-user">
+                    <div class="avatar">D</div>
+
+                    <div>
+                        <h4>Dilnoza</h4>
+                        <span>Mijoz</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+
+    <div class="container contact-box">
+
+        <div class="contact-info">
+
+            <span>CONTACT</span>
+
+            <h2>Biz bilan bog'laning</h2>
+
+            <p>
+                Maxsus buyurtma yoki savollaringiz bo'lsa,
+                biz bilan bog'laning.
+            </p>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <small>Manzil</small>
+                    <p>Sirdaryo Viloyati</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <small>Telefon</small>
+                    <p>+998 90 123 45 67</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <small>Email</small>
+                    <p>info@floria.uz</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <form class="contact-form" id="contactForm">
+
+            <input type="text"
+                   placeholder="Ismingiz"
+                   required>
+
+            <input type="tel"
+                   placeholder="Telefon raqamingiz"
+                   required>
+
+            <textarea
+                placeholder="Xabaringiz..."
+                rows="5"></textarea>
+
+            <button class="btn" type="submit">
+                Xabar yuborish
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer>
+
+    <div class="container footer">
+
+        <div>
+            <a href="#" class="logo">
+                <span>FLORIA</span>
+
+                <svg class="logo-flower" viewBox="0 0 80 60">
+                    <path d="M40 58 C40 45 40 30 40 15"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"/>
+
+                    <path d="M40 18
+                            C33 13 29 8 33 4
+                            C36 1 40 5 40 10
+                            C40 5 44 1 47 4
+                            C51 8 47 13 40 18Z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"/>
+
+                    <path d="M39 25
+                            C32 17 23 18 21 23
+                            C20 29 29 31 39 27"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"/>
+
+                    <path d="M41 25
+                            C48 17 57 18 59 23
+                            C60 29 51 31 41 27"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"/>
+
+                    <path d="M39 38
+                            C31 32 25 34 25 39
+                            C28 43 34 42 39 40"
+                        fill="currentColor"/>
+
+                    <path d="M41 38
+                            C49 32 55 34 55 39
+                            C52 43 46 42 41 40"
+                        fill="currentColor"/>
+                </svg>
+            </a>
+
+            <p>
+                Har bir gulda — bir hikoya.
+            </p>
+        </div>
+
+        <div class="socials">
+
+            <a href="#">
+                <i class="fa-brands fa-telegram"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+
+        </div>
+
+        <p>
+            © 2026 Floria. Barcha huquqlar himoyalangan.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= CART MODAL ================= -->
+
+<div class="modal" id="cartModal">
+
+    <div class="modal-content">
+
+        <button class="modal-close" id="closeCart">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2>
+            <i class="fa-solid fa-bag-shopping"></i>
+            Savatcha
+        </h2>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+            <span>Jami:</span>
+            <strong id="cartTotal">0 so'm</strong>
+        </div>
+
+        <button class="btn checkout-btn" id="checkoutBtn">
+            Buyurtma berish
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= WISHLIST MODAL ================= -->
+
+<div class="modal" id="wishlistModal">
+
+    <div class="modal-content">
+
+        <button class="modal-close" id="closeWishlist">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2>
+            <i class="fa-regular fa-heart"></i>
+            Tanlanganlar
+        </h2>
+
+        <div id="wishlistItems"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= PRODUCT MODAL ================= -->
+
+<div class="modal" id="productModal">
+
+    <div class="modal-content product-modal">
+
+        <button class="modal-close" id="closeProduct">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <img id="modalImage" src="" alt="">
+
+        <div class="modal-product-info">
+
+            <span id="modalCategory"></span>
+
+            <h2 id="modalName"></h2>
+
+            <div class="rating">
+                ★★★★★
+            </div>
+
+            <strong id="modalPrice"></strong>
+
+            <button id="modalAddCart" class="btn">
+                Savatga qo'shish
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
